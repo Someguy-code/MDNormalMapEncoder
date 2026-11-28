@@ -1,22 +1,52 @@
 module;
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
 #include <windows.h>
 
 export module ScreenUtils;
 
 import std;
+import DebugUtils;
 
 export struct ScreenUtils
 {
+	static POINT GetScreenSize()
+	{
+		return {
+            GetSystemMetrics(SM_CXSCREEN),
+            GetSystemMetrics(SM_CYSCREEN)
+		};
+	}
+
+    static POINT GetCenteredWindowPosition(unsigned int _uWindowWidth, unsigned int _uWindowHeight)
+	{
+		const POINT oScreenSize = GetScreenSize();
+		return {
+            (oScreenSize.x - static_cast<LONG>(_uWindowWidth)) / 2,
+            (oScreenSize.y - static_cast<LONG>(_uWindowHeight)) / 2
+		};
+	}
+
 	static DISPLAYCONFIG_PATH_TARGET_INFO GetTargetInfoFoRect(const RECT& _oRect)
 	{
-		const auto [oPaths, oModes] = GetActiveDisplayInfo();
+		auto [oPaths, oModes] = GetActiveDisplayInfo();
 
-		size_t uPathIndex = 0;
+        LONG uMaxPathScore = 0;
+        size_t uClosesetPathIndex = 0;
+        size_t uPathIndex = 0;
         for (; uPathIndex < oPaths.size(); ++uPathIndex)
         {
-
+            const DISPLAYCONFIG_SOURCE_MODE& oSourceDisplayModeInfo = oModes[oPaths[uPathIndex].sourceInfo.sourceModeInfoIdx].sourceMode;
+            const LONG uPathScore =
+                std::max(0L, static_cast<LONG>(oSourceDisplayModeInfo.width) - std::max(0L, _oRect.left - oSourceDisplayModeInfo.position.x)) +
+                std::max(0L, static_cast<LONG>(oSourceDisplayModeInfo.height) - std::max(0L, _oRect.top - oSourceDisplayModeInfo.position.y));
+            if (uMaxPathScore < uPathScore)
+            {
+                uClosesetPathIndex = uPathIndex;
+                uMaxPathScore = uPathScore;
+            }
         }
-        return {};
+        return oPaths[uClosesetPathIndex].targetInfo;
 	}
 
 private:
@@ -33,10 +63,8 @@ private:
             UINT32 uPathCount, uModeCount;
             uResult = GetDisplayConfigBufferSizes(uFlags, &uPathCount, &uModeCount);
 
-            /*if (uResult != ERROR_SUCCESS)
-            {
-                return HRESULT_FROM_WIN32(uResult);
-            }*/
+            if (uResult != ERROR_SUCCESS)
+                throw std::runtime_error(std::format("GetDisplayConfigBufferSizes error: {}", DebugUtils::GetHResultErrorMessage(HRESULT_FROM_WIN32(uResult))));
 
             // Allocate the path and mode arrays
             oPaths.resize(uPathCount);
@@ -53,10 +81,8 @@ private:
             // that the display state changed, so loop on the case of ERROR_INSUFFICIENT_BUFFER.
         } while (uResult == ERROR_INSUFFICIENT_BUFFER);
 
-        /*if (uResult != ERROR_SUCCESS)
-        {
-            return HRESULT_FROM_WIN32(uResult);
-        }*/
+        if (uResult != ERROR_SUCCESS)
+            throw std::runtime_error(std::format("QueryDisplayConfig error: {}", DebugUtils::GetHResultErrorMessage(HRESULT_FROM_WIN32(uResult))));
 
         return { oPaths , oModes };
     }

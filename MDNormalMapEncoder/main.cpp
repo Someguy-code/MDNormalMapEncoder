@@ -1,11 +1,15 @@
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
 #include <cassert>
+#include <windows.h>
 
 import CommandLineArguments;
 import Encoder;
 import EncoderArgumentsBuilder;
 import ResultWriter;
 import std;
-import UIEngine;
+import ScreenUtils;
+import UI;
 
 int main(int argc, char* argv[])
 {
@@ -16,8 +20,11 @@ int main(int argc, char* argv[])
         {
             case CommandLineArguments::ExecutionMode::Interactive:
             {
-                UIEngine oEngine;
-                return oEngine.Execute();
+				constexpr unsigned int uWindowWidth = 640;
+				constexpr unsigned int uWindowHeight = 480;
+				POINT oWindowPosition = ScreenUtils::GetCenteredWindowPosition(uWindowWidth, uWindowHeight);
+                UI oUI(oWindowPosition.x, oWindowPosition.y, uWindowWidth, uWindowHeight);
+                return oUI.Execute();
             }
             case CommandLineArguments::ExecutionMode::ShowHelp:
             {

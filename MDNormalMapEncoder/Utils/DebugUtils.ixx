@@ -2,6 +2,7 @@ module;
 
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
+#include <comdef.h>
 #include <comutil.h>
 #include <cstdarg>
 #include <stdio.h>
@@ -51,5 +52,16 @@ export struct DebugUtils
 	static std::string GetLastErrorMessage()
 	{
 		return StringUtils::WideStringToUTF8(DebugUtils::GetLastErrorMessageW());
+	}
+
+	static std::wstring GetHResultErrorMessageW(HRESULT _uHResult)
+	{
+		_com_error oError(_uHResult);
+		return {oError.ErrorMessage()};
+	}
+
+	static std::string GetHResultErrorMessage(HRESULT _oResult)
+	{
+		return StringUtils::WideStringToUTF8(DebugUtils::GetHResultErrorMessageW(_oResult));
 	}
 };

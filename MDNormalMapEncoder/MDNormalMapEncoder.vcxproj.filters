@@ -34,10 +34,13 @@
     <Filter Include="Archivos de encabezado\Utils">
       <UniqueIdentifier>{eca2c641-cb42-4f65-9142-2ffdbc43a350}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Archivos de origen\UIEngine">
+    <Filter Include="Archivos de origen\EventManager">
+      <UniqueIdentifier>{e4d56945-85c2-4c8c-afc5-b7a5afe25655}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Archivos de origen\UI">
       <UniqueIdentifier>{601a6c8e-a27e-4d02-af1e-608fbe78f261}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Archivos de origen\UIEngine\Graphics">
+    <Filter Include="Archivos de origen\UI\Graphics">
       <UniqueIdentifier>{49643ee5-ba5c-4a60-94e5-2e430e8ed670}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -159,20 +162,32 @@
     <ClCompile Include="Utils\StringUtils.ixx">
       <Filter>Archivos de origen\Utils</Filter>
     </ClCompile>
-    <ClCompile Include="UIEngine\UIEngine.ixx">
-      <Filter>Archivos de origen\UIEngine</Filter>
-    </ClCompile>
-    <ClCompile Include="UIEngine\Window.ixx">
-      <Filter>Archivos de origen\UIEngine</Filter>
-    </ClCompile>
-    <ClCompile Include="UIEngine\Graphics\D3D11Class.ixx">
-      <Filter>Archivos de origen\UIEngine\Graphics</Filter>
-    </ClCompile>
-    <ClCompile Include="UIEngine\Graphics\GraphicsClass.ixx">
-      <Filter>Archivos de origen\UIEngine\Graphics</Filter>
-    </ClCompile>
     <ClCompile Include="Utils\ScreenUtils.ixx">
       <Filter>Archivos de origen\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="EventManager\EventManager.ixx">
+      <Filter>Archivos de origen\EventManager</Filter>
+    </ClCompile>
+    <ClCompile Include="EventManager\EventListener.ixx">
+      <Filter>Archivos de origen\EventManager</Filter>
+    </ClCompile>
+    <ClCompile Include="EventManager\Event.ixx">
+      <Filter>Archivos de origen\EventManager</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\Graphics\D3D11Class.ixx">
+      <Filter>Archivos de origen\UI\Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\Graphics\GraphicsClass.ixx">
+      <Filter>Archivos de origen\UI\Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\UI.ixx">
+      <Filter>Archivos de origen\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\UIEngine.ixx">
+      <Filter>Archivos de origen\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\Window.ixx">
+      <Filter>Archivos de origen\UI</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

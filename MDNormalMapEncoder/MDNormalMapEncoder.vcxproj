@@ -160,6 +160,9 @@
     <ClCompile Include="Encoder\EncoderArguments.ixx" />
     <ClCompile Include="Encoder\ImageComponentMerge.ixx" />
     <ClCompile Include="Encoder\ImageSplit.ixx" />
+    <ClCompile Include="EventManager\Event.ixx" />
+    <ClCompile Include="EventManager\EventListener.ixx" />
+    <ClCompile Include="EventManager\EventManager.ixx" />
     <ClCompile Include="MPMCQueue.ixx" />
     <ClCompile Include="ResultWriter.ixx" />
     <ClCompile Include="Material\DiffuseComponent.ixx" />
@@ -174,10 +177,11 @@
     <ClCompile Include="Types\LABColor.ixx" />
     <ClCompile Include="Types\RawImage.ixx" />
     <ClCompile Include="Types\Vector3.ixx" />
-    <ClCompile Include="UIEngine\Graphics\D3D11Class.ixx" />
-    <ClCompile Include="UIEngine\Graphics\GraphicsClass.ixx" />
-    <ClCompile Include="UIEngine\UIEngine.ixx" />
-    <ClCompile Include="UIEngine\Window.ixx" />
+    <ClCompile Include="UI\Graphics\D3D11Class.ixx" />
+    <ClCompile Include="UI\Graphics\GraphicsClass.ixx" />
+    <ClCompile Include="UI\UI.ixx" />
+    <ClCompile Include="UI\UIEngine.ixx" />
+    <ClCompile Include="UI\Window.ixx" />
     <ClCompile Include="Utils\CollectionUtils.ixx" />
     <ClCompile Include="Utils\DebugUtils.ixx" />
     <ClCompile Include="Utils\ExceptionUtils.ixx" />

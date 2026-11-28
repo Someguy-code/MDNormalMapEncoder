@@ -9,17 +9,17 @@ import DebugUtils;
 import std;
 
 template <class T>
-concept HasProcessWindowMessages = requires (T Reference, HWND _hWND, UINT _uMessage, WPARAM _wPARAM, LPARAM _lPARAM)
+concept HasProcessWindowMessages = requires (T Reference, HWND _oWindowHandle, UINT _uMessage, WPARAM _wPARAM, LPARAM _lPARAM)
 {
-	{ Reference.ProcessWindowMessages(_hWND, _uMessage, _wPARAM, _lPARAM) } -> std::same_as<LRESULT>;
+	{ Reference.ProcessWindowMessages(_oWindowHandle, _uMessage, _wPARAM, _lPARAM) } -> std::same_as<LRESULT>;
 };
 
 export template<class T>
 class Window
 {
 	T* m_pWindowMessagesProcessor;
-	size_t m_uWidth;
-	size_t m_uHeight;
+	unsigned int m_uWidth;
+	unsigned int m_uHeight;
 	std::wstring m_sTitle;
 	LPCWSTR m_sApplicationName;
 
@@ -45,17 +45,17 @@ class Window
 		return uStyle;
 	}
 
-	static LRESULT CALLBACK ProcessWindowMessages(HWND _hWND, UINT _uMessage, WPARAM _wPARAM, LPARAM _lPARAM)
+	static LRESULT CALLBACK ProcessWindowMessages(HWND _oWindowHandle, UINT _uMessage, WPARAM _wPARAM, LPARAM _lPARAM)
 	{
-		Window* pWindow = reinterpret_cast<Window*>(GetWindowLongPtrW(_hWND, WINDOW_OBJECT_OFFSET));
+		Window* pWindow = reinterpret_cast<Window*>(GetWindowLongPtrW(_oWindowHandle, WINDOW_OBJECT_OFFSET));
 		T* pWindowProcessor = pWindow == nullptr ? nullptr : pWindow->m_pWindowMessagesProcessor;
 		return pWindowProcessor != nullptr ?
-			pWindowProcessor->ProcessWindowMessages(_hWND, _uMessage, _wPARAM, _lPARAM):
-			DefWindowProc(_hWND, _uMessage, _wPARAM, _lPARAM);
+			pWindowProcessor->ProcessWindowMessages(_oWindowHandle, _uMessage, _wPARAM, _lPARAM):
+			DefWindowProc(_oWindowHandle, _uMessage, _wPARAM, _lPARAM);
 	}
 
 public:
-	Window(T* _pWindowMessagesProcessor, size_t _uWidth, size_t _uHeight, LPCWSTR _sTitle, LPCWSTR _sApplicationName, bool _bHasTitleBar, bool _bIsResizable)
+	Window(T* _pWindowMessagesProcessor, int _iPositionX, int _iPositionY, unsigned int _uWidth, unsigned int _uHeight, LPCWSTR _sTitle, LPCWSTR _sApplicationName, bool _bHasTitleBar, bool _bIsResizable)
 		: m_pWindowMessagesProcessor(_pWindowMessagesProcessor), m_uWidth(_uWidth), m_uHeight(_uHeight), m_sTitle(_sTitle), m_sApplicationName(_sApplicationName)
 	{
 		static_assert(HasProcessWindowMessages<T>, "T must implement ProcessWindowMessages(HWND, UINT, WPARAM, LPARAM) -> LRESULT");
@@ -86,18 +86,14 @@ public:
 		const DWORD uStyle = GetWindowStyle(_bHasTitleBar, _bIsResizable);
 
 		// Compute the actual window size accounting for the title bar and borders.
-		RECT oWindowRect{ 0L, 0L, static_cast<LONG>(_uWidth), static_cast<LONG>(_uHeight) };
-		AdjustWindowRectEx(&oWindowRect, uStyle, false, uStyleEX);
-		const int iWindowWidth = oWindowRect.right - oWindowRect.left;
-		const int iWindowHeight = oWindowRect.bottom - oWindowRect.top;
-
-		// Place the window in the middle of the screen.
-		const int iWindowPositionX = (GetSystemMetrics(SM_CXSCREEN) - static_cast<int>(_uWidth)) / 2;
-		const int iWindowPositionY = (GetSystemMetrics(SM_CYSCREEN) - static_cast<int>(_uHeight)) / 2;
+		RECT oDecoratedWindowRect{ 0L, 0L, static_cast<LONG>(_uWidth), static_cast<LONG>(_uHeight) };
+		AdjustWindowRectEx(&oDecoratedWindowRect, uStyle, false, uStyleEX);
+		const int iWindowWidth = oDecoratedWindowRect.right - oDecoratedWindowRect.left;
+		const int iWindowHeight = oDecoratedWindowRect.bottom - oDecoratedWindowRect.top;
 
 		// Create the window with the screen settings and get the handle to it.
 		m_oWindowHandle = CreateWindowEx(uStyleEX, _sApplicationName, _sTitle, uStyle,
-			iWindowPositionX, iWindowPositionY, iWindowWidth, iWindowHeight, NULL, NULL, m_oModuleHandle, NULL);
+			_iPositionX, _iPositionY, iWindowWidth, iWindowHeight, NULL, NULL, m_oModuleHandle, NULL);
 		// Set the pointer to the message handler object.
 		SetWindowLongPtrW(m_oWindowHandle, WINDOW_OBJECT_OFFSET, reinterpret_cast<LONG_PTR>(this));
 
@@ -118,4 +114,6 @@ public:
 		// Remove the application instance.
 		UnregisterClass(m_sApplicationName, m_oModuleHandle);
 	}
+
+	HWND GetWindowHandle() const { return m_oWindowHandle; }
 };

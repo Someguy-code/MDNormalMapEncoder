@@ -72,9 +72,21 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <IncludePath>$(ProjectDir);$(VC_IncludePath);$(WindowsSDK_IncludePath)</IncludePath>
+    <ExternalIncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(ProjectDir)\..\imgui</ExternalIncludePath>
+    <SourcePath>$(VC_SourcePath);$(ProjectDir)\..\imgui;$(ProjectDir)\..\imgui\backends</SourcePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <IncludePath>$(ProjectDir);$(VC_IncludePath);$(WindowsSDK_IncludePath)</IncludePath>
+    <ExternalIncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(ProjectDir)\..\imgui</ExternalIncludePath>
+    <SourcePath>$(VC_SourcePath);$(ProjectDir)\..\imgui;$(ProjectDir)\..\imgui\backends</SourcePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ExternalIncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(ProjectDir)\..\imgui</ExternalIncludePath>
+    <SourcePath>$(VC_SourcePath);$(ProjectDir)\..\imgui;$(ProjectDir)\..\imgui\backends</SourcePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ExternalIncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(ProjectDir)\..\imgui</ExternalIncludePath>
+    <SourcePath>$(VC_SourcePath);$(ProjectDir)\..\imgui;$(ProjectDir)\..\imgui\backends</SourcePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -147,6 +159,13 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\imgui\backends\imgui_impl_dx11.cpp" />
+    <ClCompile Include="..\imgui\backends\imgui_impl_win32.cpp" />
+    <ClCompile Include="..\imgui\imgui.cpp" />
+    <ClCompile Include="..\imgui\imgui_demo.cpp" />
+    <ClCompile Include="..\imgui\imgui_draw.cpp" />
+    <ClCompile Include="..\imgui\imgui_tables.cpp" />
+    <ClCompile Include="..\imgui\imgui_widgets.cpp" />
     <ClCompile Include="BMPHandler\BMPHandler.cpp" />
     <ClCompile Include="BMPHandler\BMPHandler.ixx" />
     <ClCompile Include="CommandLineArguments.ixx" />
@@ -177,6 +196,7 @@
     <ClCompile Include="Types\LABColor.ixx" />
     <ClCompile Include="Types\RawImage.ixx" />
     <ClCompile Include="Types\Vector3.ixx" />
+    <ClCompile Include="UI\Concepts.ixx" />
     <ClCompile Include="UI\Graphics\D3D11Class.ixx" />
     <ClCompile Include="UI\Graphics\GraphicsClass.ixx" />
     <ClCompile Include="UI\UI.ixx" />
@@ -197,6 +217,7 @@
     <ClCompile Include="Utils\StringUtils.ixx" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="UI\ImGUIExternal.h" />
     <ClInclude Include="Utils\DebugUtilsMacros.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -29,6 +29,7 @@ public:
 
 	size_t GetWindowWidth() const { return m_uWindowWidth; };
 	size_t GetWindowHeight() const { return m_uWindowHeight; };
+	D3D11Class& GetD3D11Class() { return m_oD3D11Class; };
 
 	bool Frame() { return true; }
 

@@ -43,6 +43,18 @@
     <Filter Include="Archivos de origen\UI\Graphics">
       <UniqueIdentifier>{49643ee5-ba5c-4a60-94e5-2e430e8ed670}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Archivos de origen\External">
+      <UniqueIdentifier>{6644d9cc-e5b6-46f3-a4f9-51836e956fca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Archivos de origen\External\ImGUI">
+      <UniqueIdentifier>{9d1393cf-5de8-4c4c-a4d4-0e92b72c17df}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Archivos de origen\External\ImGUI\backends">
+      <UniqueIdentifier>{fc105eac-24cf-4738-b0dd-e3e5f1203c47}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Archivos de encabezado\UI">
+      <UniqueIdentifier>{225f2eed-a521-4d90-ac85-24908a42d384}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CommandLineArguments.ixx">
@@ -189,10 +201,37 @@
     <ClCompile Include="UI\Window.ixx">
       <Filter>Archivos de origen\UI</Filter>
     </ClCompile>
+    <ClCompile Include="..\imgui\imgui.cpp">
+      <Filter>Archivos de origen\External\ImGUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\imgui_demo.cpp">
+      <Filter>Archivos de origen\External\ImGUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\imgui_draw.cpp">
+      <Filter>Archivos de origen\External\ImGUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\imgui_tables.cpp">
+      <Filter>Archivos de origen\External\ImGUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\imgui_widgets.cpp">
+      <Filter>Archivos de origen\External\ImGUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\backends\imgui_impl_dx11.cpp">
+      <Filter>Archivos de origen\External\ImGUI\backends</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\backends\imgui_impl_win32.cpp">
+      <Filter>Archivos de origen\External\ImGUI\backends</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\Concepts.ixx">
+      <Filter>Archivos de origen\UI</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Utils\DebugUtilsMacros.h">
       <Filter>Archivos de encabezado\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="UI\ImGUIExternal.h">
+      <Filter>Archivos de encabezado\UI</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

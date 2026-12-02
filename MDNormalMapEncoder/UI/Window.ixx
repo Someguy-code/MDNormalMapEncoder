@@ -3,16 +3,11 @@ module;
 #include <comutil.h>
 #include <cassert>
 
-export module UIEngine:Window;
+export module UI:Window;
 
+import :Concepts;
 import DebugUtils;
 import std;
-
-template <class T>
-concept HasProcessWindowMessages = requires (T Reference, HWND _oWindowHandle, UINT _uMessage, WPARAM _wPARAM, LPARAM _lPARAM)
-{
-	{ Reference.ProcessWindowMessages(_oWindowHandle, _uMessage, _wPARAM, _lPARAM) } -> std::same_as<LRESULT>;
-};
 
 export template<class T>
 class Window

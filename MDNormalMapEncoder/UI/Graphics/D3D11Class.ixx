@@ -19,6 +19,12 @@ import DebugUtils;
 import ScreenUtils;
 import std;
 
+template <class T>
+concept HasRelease = requires (T Reference)
+{
+	{ Reference.Release() } -> std::same_as<ULONG>;
+};
+
 export class D3D11Class
 {
 	static constexpr unsigned int m_scuDirectXInitializationFlags = D3D11_CREATE_DEVICE_DEBUG;
@@ -86,7 +92,7 @@ export class D3D11Class
 			.BufferCount = 2,
 			.OutputWindow = _oWindowHandle,
 			.Windowed = TRUE,
-			.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD,
+			.SwapEffect = DXGI_SWAP_EFFECT_DISCARD,
 			.Flags = 0
 		};
 
@@ -143,6 +149,13 @@ export class D3D11Class
 		}
 	}
 
+	template<HasRelease T>
+	static void SafeRelease(T* _pObject)
+	{
+		if (_pObject)
+			_pObject->Release();
+	}
+
 public:
 	D3D11Class(HWND _oWindowHandle, unsigned int _uPositionX, unsigned int _uPositionY, unsigned int _uScreenWidth, unsigned int _uScreenHeight, bool _bVsyncEnabled)
 		: m_bVSyncEnabled(_bVsyncEnabled)
@@ -151,16 +164,49 @@ public:
 		m_pRenderTargetView = SetupBackBufferRenderTargetView(m_pSwapChain, m_pDevice);
 	}
 
-#define SAFE_DELETE(pObject) if (pObject) pObject->Release();
+	ID3D11Device* GetDevice() { return m_pDevice; }
+	ID3D11DeviceContext* GetDeviceContext() { return m_pDeviceContext; }
 
 	~D3D11Class()
 	{
-		SAFE_DELETE(m_pRenderTargetView);
-		SAFE_DELETE(m_pDeviceContext);
-		SAFE_DELETE(m_pDevice);
-		SAFE_DELETE(m_pSwapChain);
+		SafeRelease(m_pRenderTargetView);
+		SafeRelease(m_pDeviceContext);
+		SafeRelease(m_pDevice);
+		SafeRelease(m_pSwapChain);
 
 		ReportLiveObjects();
+	}
+
+	void SetMainRenderTarget()
+	{
+		m_pDeviceContext->OMSetRenderTargets(1, &m_pRenderTargetView, nullptr);
+	}
+
+	void ClearMainRenderTarget(const std::array<float, 4>& _oClearColor)
+	{
+		m_pDeviceContext->ClearRenderTargetView(m_pRenderTargetView, _oClearColor.data());
+	}
+
+	bool IsWindowOccluded()
+	{
+		return Present(true);
+	}
+
+	bool Present(bool _bIsPresentTest = false)
+	{
+		const HRESULT oResult = m_pSwapChain->Present((m_bVSyncEnabled && !_bIsPresentTest ) ? 1 : 0, _bIsPresentTest ? DXGI_PRESENT_TEST : 0);
+		if (FAILED(oResult))
+			throw std::runtime_error(std::format("Failed to present swap chain: {}", DebugUtils::GetHResultErrorMessage(oResult)));
+		return oResult == DXGI_STATUS_OCCLUDED;
+	}
+
+	void ResizeBuffers(unsigned int _uWidth, unsigned int _uHeight)
+	{
+		SafeRelease(m_pRenderTargetView);
+		const HRESULT oResult = m_pSwapChain->ResizeBuffers(0, _uWidth, _uHeight, DXGI_FORMAT_UNKNOWN, 0);
+		if (FAILED(oResult))
+			throw std::runtime_error(std::format("Failed to resize swap chain buffers: {}", DebugUtils::GetHResultErrorMessage(oResult)));
+		m_pRenderTargetView = SetupBackBufferRenderTargetView(m_pSwapChain, m_pDevice);
 	}
 
 	bool OnWindowResized(unsigned int _uScreenWidth, unsigned int _uScreenHeight);

@@ -3,7 +3,6 @@ module;
 
 #include "imgui.h"
 #include "backends/imgui_impl_win32.h"
-#include "backends/imgui_impl_dx11.h"
 
 #include "UI/ImGUIExternal.h"
 
@@ -11,8 +10,6 @@ export module UI;
 
 import :UIEngine;
 import GraphicsClass;
-import D3D11Class;
-
 
 export class UI
 {
@@ -45,13 +42,14 @@ public:
 
         // Setup Platform/Renderer backends
         ImGui_ImplWin32_Init(m_oUIEngine.GetWindow().GetWindowHandle());
-        D3D11Class& oD3D11Class = m_oUIEngine.GetGraphicsClass()->GetD3D11Class();
-        ImGui_ImplDX11_Init(oD3D11Class.GetDevice(), oD3D11Class.GetDeviceContext());
+        IRenderer* pRenderer = m_oUIEngine.GetGraphicsClass()->GetRenderer();
+        pRenderer->InitializeImGui();
 	}
 
     ~UI()
 	{
-		ImGui_ImplDX11_Shutdown();
+        IRenderer* pRenderer = m_oUIEngine.GetGraphicsClass()->GetRenderer();
+		pRenderer->ShutdownImGui();
 		ImGui_ImplWin32_Shutdown();
 		ImGui::DestroyContext();
 	}
@@ -68,21 +66,24 @@ public:
                     continue;
             }
 
+            IRenderer* pRenderer = m_oUIEngine.GetGraphicsClass()->GetRenderer();
             // Start the Dear ImGui frame
-            ImGui_ImplDX11_NewFrame();
+            pRenderer->BeginFrameImGui();
             ImGui_ImplWin32_NewFrame();
             ImGui::NewFrame();
 
-            // 1. Show the big demo window (Most of the sample code is in ImGui::ShowDemoWindow()! You can browse its code to learn more about Dear ImGui!).
-            ImGui::ShowDemoWindow();
+            ImGui::Begin("WIP");
+            ImGui::Text("Interactive mode not yet implemented");
+            if (ImGui::Button("Close"))
+				return 0;
+            ImGui::End();
 
             // Rendering
             ImGui::Render();
             constexpr std::array<float, 4> oClearColor = {};
-            D3D11Class& oD3D11Class = m_oUIEngine.GetGraphicsClass()->GetD3D11Class();
-            oD3D11Class.SetMainRenderTarget();
-            oD3D11Class.ClearMainRenderTarget(oClearColor);
-            ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+            pRenderer->SetMainRenderTarget();
+            pRenderer->ClearMainRenderTarget(oClearColor);
+            pRenderer->RenderDrawDataImGui(ImGui::GetDrawData());
 
             m_oUIEngine.EndFrame();
         }

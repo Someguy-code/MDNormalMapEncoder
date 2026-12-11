@@ -55,6 +55,9 @@
     <Filter Include="Archivos de encabezado\UI">
       <UniqueIdentifier>{225f2eed-a521-4d90-ac85-24908a42d384}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Archivos de origen\UI\Graphics\D3D11">
+      <UniqueIdentifier>{2036cc08-e7f4-4326-bec1-726d69ab097c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CommandLineArguments.ixx">
@@ -67,9 +70,6 @@
       <Filter>Archivos de origen</Filter>
     </ClCompile>
     <ClCompile Include="Encoder\Encoder.ixx">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="main.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
     <ClCompile Include="Encoder\NormalMapPalette.ixx">
@@ -153,14 +153,8 @@
     <ClCompile Include="Encoder\EncoderArguments.ixx">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
-    <ClCompile Include="ResultWriter.ixx">
-      <Filter>Archivos de origen</Filter>
-    </ClCompile>
     <ClCompile Include="EncoderArgumentsBuilder.ixx">
       <Filter>Archivos de origen</Filter>
-    </ClCompile>
-    <ClCompile Include="MPMCQueue.ixx">
-      <Filter>Archivos de origen\Containers</Filter>
     </ClCompile>
     <ClCompile Include="Utils\KMeansUtils.ixx">
       <Filter>Archivos de origen\Utils</Filter>
@@ -186,9 +180,6 @@
     <ClCompile Include="EventManager\Event.ixx">
       <Filter>Archivos de origen\EventManager</Filter>
     </ClCompile>
-    <ClCompile Include="UI\Graphics\D3D11Class.ixx">
-      <Filter>Archivos de origen\UI\Graphics</Filter>
-    </ClCompile>
     <ClCompile Include="UI\Graphics\GraphicsClass.ixx">
       <Filter>Archivos de origen\UI\Graphics</Filter>
     </ClCompile>
@@ -201,29 +192,50 @@
     <ClCompile Include="UI\Window.ixx">
       <Filter>Archivos de origen\UI</Filter>
     </ClCompile>
-    <ClCompile Include="..\imgui\imgui.cpp">
-      <Filter>Archivos de origen\External\ImGUI</Filter>
-    </ClCompile>
-    <ClCompile Include="..\imgui\imgui_demo.cpp">
-      <Filter>Archivos de origen\External\ImGUI</Filter>
-    </ClCompile>
-    <ClCompile Include="..\imgui\imgui_draw.cpp">
-      <Filter>Archivos de origen\External\ImGUI</Filter>
-    </ClCompile>
-    <ClCompile Include="..\imgui\imgui_tables.cpp">
-      <Filter>Archivos de origen\External\ImGUI</Filter>
-    </ClCompile>
-    <ClCompile Include="..\imgui\imgui_widgets.cpp">
-      <Filter>Archivos de origen\External\ImGUI</Filter>
-    </ClCompile>
-    <ClCompile Include="..\imgui\backends\imgui_impl_dx11.cpp">
-      <Filter>Archivos de origen\External\ImGUI\backends</Filter>
-    </ClCompile>
-    <ClCompile Include="..\imgui\backends\imgui_impl_win32.cpp">
-      <Filter>Archivos de origen\External\ImGUI\backends</Filter>
-    </ClCompile>
     <ClCompile Include="UI\Concepts.ixx">
       <Filter>Archivos de origen\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\Graphics\IRenderer.ixx">
+      <Filter>Archivos de origen\UI\Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\Graphics\D3D11\D3D11Renderer.ixx">
+      <Filter>Archivos de origen\UI\Graphics\D3D11</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\Graphics\D3D12\D3D12Renderer.ixx">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="Types\MPMCQueue.ixx">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="Encoder\ResultWriter.ixx">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\imgui.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\imgui_demo.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\imgui_draw.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\imgui_tables.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\imgui_widgets.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\backends\imgui_impl_dx11.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\backends\imgui_impl_dx12.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\imgui\backends\imgui_impl_win32.cpp">
+      <Filter>Archivos de origen</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

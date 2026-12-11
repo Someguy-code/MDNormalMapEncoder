@@ -6,19 +6,21 @@ module;
 
 export module GraphicsClass;
 
-import D3D11Class;
+import :D3D11Renderer;
+export import :IRenderer;
+import std;
 
 export class GraphicsClass
 {
 	size_t m_uWindowWidth;
 	size_t m_uWindowHeight;
-	D3D11Class m_oD3D11Class;
+	std::unique_ptr<IRenderer> m_pRenderer;
 
 	//cEventListener<cGraphicsClass> m_oEventListener;
 
 public:
 	GraphicsClass(HWND _HWND, unsigned int _uPositionX, unsigned int _uPositionY, unsigned int _uScreenWidth, unsigned int _uScreenHeight):
-		m_oD3D11Class(_HWND, _uPositionX, _uPositionY, _uScreenWidth, _uScreenHeight, true),
+		m_pRenderer(std::unique_ptr<D3D11Renderer>(new D3D11Renderer(_HWND, _uPositionX, _uPositionY, _uScreenWidth, _uScreenHeight, true))),
 		m_uWindowWidth(_uScreenWidth),
 		m_uWindowHeight(_uScreenHeight)
 	{
@@ -29,7 +31,7 @@ public:
 
 	size_t GetWindowWidth() const { return m_uWindowWidth; };
 	size_t GetWindowHeight() const { return m_uWindowHeight; };
-	D3D11Class& GetD3D11Class() { return m_oD3D11Class; };
+	IRenderer* GetRenderer() { return m_pRenderer.get(); };
 
 	bool Frame() { return true; }
 

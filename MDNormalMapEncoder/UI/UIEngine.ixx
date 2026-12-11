@@ -67,7 +67,7 @@ public:
 			return oQuitParam.transform([](WPARAM _oWparam) { return static_cast<int>(_oWparam); });
 		else
 		{
-			_bSkipFrame = m_bWindowOccluded && m_pGraphicsClass->GetD3D11Class().IsWindowOccluded();
+			_bSkipFrame = m_bWindowOccluded && m_pGraphicsClass->GetRenderer()->IsWindowOccluded();
 			if (_bSkipFrame)
 				::Sleep(10);
 			else
@@ -78,14 +78,14 @@ public:
 
 	void EndFrame()
 	{
-		m_bWindowOccluded = m_pGraphicsClass->GetD3D11Class().Present();
+		m_bWindowOccluded = m_pGraphicsClass->GetRenderer()->Present();
 	}
 
 	void ConsumeResize()
 	{
 		if (m_oResizeData.has_value())
 		{
-			m_pGraphicsClass->GetD3D11Class().ResizeBuffers(m_oResizeData->m_uWidth, m_oResizeData->m_uHeight);
+			m_pGraphicsClass->GetRenderer()->ResizeBuffers(m_oResizeData->m_uWidth, m_oResizeData->m_uHeight);
 			m_oResizeData.reset();
 		}
 	}

@@ -13,19 +13,23 @@ module;
 #include <dxgidebug.h>
 #include <windows.h>
 
-export module D3D11Class;
+#include "imgui.h"
+#include "backends/imgui_impl_dx11.h"
 
+export module GraphicsClass:D3D11Renderer;
+
+import :IRenderer;
 import DebugUtils;
 import ScreenUtils;
 import std;
 
 template <class T>
-concept HasRelease = requires (T Reference)
+concept HasRelease  = requires (T Reference)
 {
 	{ Reference.Release() } -> std::same_as<ULONG>;
 };
 
-export class D3D11Class
+export class D3D11Renderer : public IRenderer
 {
 	static constexpr unsigned int m_scuDirectXInitializationFlags = D3D11_CREATE_DEVICE_DEBUG;
 	static constexpr D3D_FEATURE_LEVEL m_scuFeatureLevel = D3D_FEATURE_LEVEL_10_0;
@@ -157,17 +161,14 @@ export class D3D11Class
 	}
 
 public:
-	D3D11Class(HWND _oWindowHandle, unsigned int _uPositionX, unsigned int _uPositionY, unsigned int _uScreenWidth, unsigned int _uScreenHeight, bool _bVsyncEnabled)
+	D3D11Renderer(HWND _oWindowHandle, unsigned int _uPositionX, unsigned int _uPositionY, unsigned int _uScreenWidth, unsigned int _uScreenHeight, bool _bVsyncEnabled)
 		: m_bVSyncEnabled(_bVsyncEnabled)
 	{
 		std::tie(m_pSwapChain, m_pDevice, m_pDeviceContext) = SetupSwapChain(_oWindowHandle, _uPositionX, _uPositionY, _uScreenWidth, _uScreenHeight, _bVsyncEnabled);
 		m_pRenderTargetView = SetupBackBufferRenderTargetView(m_pSwapChain, m_pDevice);
 	}
 
-	ID3D11Device* GetDevice() { return m_pDevice; }
-	ID3D11DeviceContext* GetDeviceContext() { return m_pDeviceContext; }
-
-	~D3D11Class()
+	~D3D11Renderer()
 	{
 		SafeRelease(m_pRenderTargetView);
 		SafeRelease(m_pDeviceContext);
@@ -177,22 +178,43 @@ public:
 		ReportLiveObjects();
 	}
 
-	void SetMainRenderTarget()
+protected:
+	void InitializeImGui() final override
+	{
+		ImGui_ImplDX11_Init(m_pDevice, m_pDeviceContext);
+	}
+
+	virtual void ShutdownImGui() final override
+	{
+		ImGui_ImplDX11_Shutdown();
+	}
+
+	virtual void BeginFrameImGui() final override
+	{
+		ImGui_ImplDX11_NewFrame();
+	}
+
+	virtual void RenderDrawDataImGui(ImDrawData* _pDrawData) final override
+	{
+		ImGui_ImplDX11_RenderDrawData(_pDrawData);
+	}
+
+	void SetMainRenderTarget() final override
 	{
 		m_pDeviceContext->OMSetRenderTargets(1, &m_pRenderTargetView, nullptr);
 	}
 
-	void ClearMainRenderTarget(const std::array<float, 4>& _oClearColor)
+	void ClearMainRenderTarget(const std::array<float, 4>& _oClearColor) final override
 	{
 		m_pDeviceContext->ClearRenderTargetView(m_pRenderTargetView, _oClearColor.data());
 	}
 
-	bool IsWindowOccluded()
+	bool IsWindowOccluded() final override
 	{
 		return Present(true);
 	}
 
-	bool Present(bool _bIsPresentTest = false)
+	bool Present(bool _bIsPresentTest = false) final override
 	{
 		const HRESULT oResult = m_pSwapChain->Present((m_bVSyncEnabled && !_bIsPresentTest ) ? 1 : 0, _bIsPresentTest ? DXGI_PRESENT_TEST : 0);
 		if (FAILED(oResult))
@@ -200,7 +222,7 @@ public:
 		return oResult == DXGI_STATUS_OCCLUDED;
 	}
 
-	void ResizeBuffers(unsigned int _uWidth, unsigned int _uHeight)
+	void ResizeBuffers(unsigned int _uWidth, unsigned int _uHeight) final override
 	{
 		SafeRelease(m_pRenderTargetView);
 		const HRESULT oResult = m_pSwapChain->ResizeBuffers(0, _uWidth, _uHeight, DXGI_FORMAT_UNKNOWN, 0);
@@ -208,8 +230,4 @@ public:
 			throw std::runtime_error(std::format("Failed to resize swap chain buffers: {}", DebugUtils::GetHResultErrorMessage(oResult)));
 		m_pRenderTargetView = SetupBackBufferRenderTargetView(m_pSwapChain, m_pDevice);
 	}
-
-	bool OnWindowResized(unsigned int _uScreenWidth, unsigned int _uScreenHeight);
 };
-
-

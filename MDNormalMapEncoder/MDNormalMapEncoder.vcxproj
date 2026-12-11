@@ -160,6 +160,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\imgui\backends\imgui_impl_dx11.cpp" />
+    <ClCompile Include="..\imgui\backends\imgui_impl_dx12.cpp" />
     <ClCompile Include="..\imgui\backends\imgui_impl_win32.cpp" />
     <ClCompile Include="..\imgui\imgui.cpp" />
     <ClCompile Include="..\imgui\imgui_demo.cpp" />
@@ -179,26 +180,28 @@
     <ClCompile Include="Encoder\EncoderArguments.ixx" />
     <ClCompile Include="Encoder\ImageComponentMerge.ixx" />
     <ClCompile Include="Encoder\ImageSplit.ixx" />
+    <ClCompile Include="Encoder\ResultWriter.ixx" />
     <ClCompile Include="EventManager\Event.ixx" />
     <ClCompile Include="EventManager\EventListener.ixx" />
     <ClCompile Include="EventManager\EventManager.ixx" />
-    <ClCompile Include="MPMCQueue.ixx" />
-    <ClCompile Include="ResultWriter.ixx" />
+    <ClCompile Include="main.cpp" />
     <ClCompile Include="Material\DiffuseComponent.ixx" />
     <ClCompile Include="Material\Material.ixx" />
     <ClCompile Include="Material\SpecularComponent.ixx" />
     <ClCompile Include="Material\SpecularData.ixx" />
     <ClCompile Include="Encoder\Encoder.ixx" />
-    <ClCompile Include="main.cpp" />
     <ClCompile Include="Encoder\NormalMapPalette.ixx" />
     <ClCompile Include="Encoder\PaletteReduction.ixx" />
     <ClCompile Include="Types\Color.ixx" />
     <ClCompile Include="Types\LABColor.ixx" />
+    <ClCompile Include="Types\MPMCQueue.ixx" />
     <ClCompile Include="Types\RawImage.ixx" />
     <ClCompile Include="Types\Vector3.ixx" />
     <ClCompile Include="UI\Concepts.ixx" />
-    <ClCompile Include="UI\Graphics\D3D11Class.ixx" />
+    <ClCompile Include="UI\Graphics\D3D11\D3D11Renderer.ixx" />
+    <ClCompile Include="UI\Graphics\D3D12\D3D12Renderer.ixx" />
     <ClCompile Include="UI\Graphics\GraphicsClass.ixx" />
+    <ClCompile Include="UI\Graphics\IRenderer.ixx" />
     <ClCompile Include="UI\UI.ixx" />
     <ClCompile Include="UI\UIEngine.ixx" />
     <ClCompile Include="UI\Window.ixx" />

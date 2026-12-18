@@ -6,7 +6,7 @@ export module UI:Concepts;
 import std;
 
 export template <class T>
-concept HasProcessWindowMessages = requires (T Reference, HWND _oWindowHandle, UINT _uMessage, WPARAM _wPARAM, LPARAM _lPARAM)
+concept HasProcessWindowMessages = requires (T _oObject, HWND _oWindowHandle, UINT _uMessage, WPARAM _wPARAM, LPARAM _lPARAM)
 {
-	{ Reference.ProcessWindowMessages(_oWindowHandle, _uMessage, _wPARAM, _lPARAM) } -> std::same_as<LRESULT>;
+	{ _oObject.ProcessWindowMessages(_oWindowHandle, _uMessage, _wPARAM, _lPARAM) } -> std::same_as<LRESULT>;
 };

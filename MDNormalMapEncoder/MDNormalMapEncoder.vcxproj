@@ -200,6 +200,7 @@
     <ClCompile Include="UI\Concepts.ixx" />
     <ClCompile Include="UI\Graphics\D3D11\D3D11Renderer.ixx" />
     <ClCompile Include="UI\Graphics\D3D12\D3D12Renderer.ixx" />
+    <ClCompile Include="UI\Graphics\D3D12\DescriptorHeap.ixx" />
     <ClCompile Include="UI\Graphics\GraphicsClass.ixx" />
     <ClCompile Include="UI\Graphics\IRenderer.ixx" />
     <ClCompile Include="UI\UI.ixx" />
